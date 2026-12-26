@@ -58,7 +58,7 @@ function Chat() {
   return (
     <div className="chat box">
       <div className="flex items-center gap-3 border-b border-slate-100 p-5">
-        <img src="/robot/pose.webp" alt="" width="46" />
+        <img src={`${import.meta.env.BASE_URL}robot/pose.webp`} alt="" width="46" />
         <div>
           <h3 className="text-lg!">Prueba el Agente IA en vivo</h3>
           <p className="text-xs! mt-1">

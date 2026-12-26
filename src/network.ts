@@ -85,7 +85,7 @@ export function animateNetwork(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const core = new Image();
-  core.src = "/data-core.webp";
+  core.src = `${import.meta.env.BASE_URL}data-core.webp`;
   const nodes = createNodes(242);
   let width = 0,
     height = 0,

@@ -34,7 +34,11 @@ export default function RobotView({
             : "Nexo, asistente 3D"
         }
       />
-      <img src="/robot/pose.webp" alt="" fetchPriority={stage === "dive" ? "high" : "auto"} />
+      <img
+        src={`${import.meta.env.BASE_URL}robot/pose.webp`}
+        alt=""
+        fetchPriority={stage === "dive" ? "high" : "auto"}
+      />
     </div>
   );
 }

@@ -221,7 +221,10 @@ export async function mountRobot(
 ) {
   const loader = new TextureLoader();
   const maps = await Promise.all(
-    finishes.map(async (name) => [name, await loader.loadAsync(`/robot/${name}.png`)] as const),
+    finishes.map(async (name) => [
+      name,
+      await loader.loadAsync(`${import.meta.env.BASE_URL}robot/${name}.png`),
+    ] as const),
   );
   if (signal.aborted) return;
   const context = canvas.getContext("webgl2", {

@@ -4,6 +4,11 @@ import { Download } from 'lucide-react'
 import App from './App'
 import './index.css'
 
+document.documentElement.style.setProperty(
+  '--circuit-city-image',
+  `url("${import.meta.env.BASE_URL}circuit-city.webp")`,
+)
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />

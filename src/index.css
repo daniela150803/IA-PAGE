@@ -223,7 +223,7 @@ header .btn,
   height: 100%;
 }
 .circuit-city {
-  background: url("/circuit-city.webp") 69% 55%/cover;
+  background: var(--circuit-city-image) 69% 55%/cover;
   transform-origin: 70% 61%;
 }
 .readability {
