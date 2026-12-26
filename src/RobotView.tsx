@@ -13,12 +13,12 @@ export default function RobotView({
   const reduced = useReducedMotion();
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas || !visible || reduced) return;
+    if (!canvas || !visible) return;
     const controller = new AbortController();
     import("./robot")
       .then(({ mountRobot }) => {
         if (!controller.signal.aborted)
-          return mountRobot(canvas, progress, stage, controller.signal);
+          return mountRobot(canvas, progress, stage, controller.signal, reduced ?? false);
       })
       .catch(() => canvas.classList.remove("ready"));
     return () => controller.abort();

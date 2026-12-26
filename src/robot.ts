@@ -218,6 +218,7 @@ export async function mountRobot(
   progress: MotionValue<number>,
   stage: "dive" | "services" | "footer",
   signal: AbortSignal,
+  reducedMotion = false,
 ) {
   const loader = new TextureLoader();
   const maps = await Promise.all(
@@ -237,7 +238,10 @@ export async function mountRobot(
   const model = createRobot(Object.fromEntries(maps) as Record<Finish, Texture>);
   const resize = new ResizeObserver(([entry]) => {
     const side = Math.min(1200, Math.round(entry.contentRect.width * window.devicePixelRatio));
-    if (side > 0) renderer.setSize(side, side, false);
+    if (side > 0) {
+      renderer.setSize(side, side, false);
+      if (reducedMotion) frame(performance.now());
+    }
   });
   resize.observe(canvas);
   let gazeX = 0,
@@ -247,7 +251,7 @@ export async function mountRobot(
     pitch = 0,
     drag = 0,
     start = 0;
-  const interactive = stage === "dive";
+  const interactive = stage === "dive" && !reducedMotion;
   if (interactive) {
     window.addEventListener(
       "pointermove",
@@ -328,7 +332,7 @@ export async function mountRobot(
   const play = () => {
     frame(performance.now());
     canvas.classList.add("ready");
-    renderer.setAnimationLoop(frame);
+    if (!reducedMotion) renderer.setAnimationLoop(frame);
   };
   canvas.addEventListener("webglcontextlost", pause, { signal });
   canvas.addEventListener("webglcontextrestored", play, { signal });
