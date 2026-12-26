@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Nexo Digital Studio — Project export</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(100deg, #020622f5, #020622a6), url(/circuit-city.webp) center / cover;
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      main { width: min(520px, 88vw); padding-block: 44px; }
+      h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.05em; margin: 10px 0 30px; }
+      a { color: #9adfff; }
+      a[download] {
+        display: block;
+        background: #0d1b43ed;
+        border: 1px solid #92beff66;
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 16px;
+        text-decoration: none;
+      }
+      a[download]:hover, a[download]:focus-visible { border-color: #9adfff; }
+      strong { display: block; font-size: 19px; color: white; }
+      p { color: #d2def3; margin: 8px 0 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/">Back to Nexo Digital Studio</a>
+      <h1>Project export</h1>
+      <a href="./exports/Nexo-Digital-Studio.zip" download>
+        <strong>Complete project</strong>
+        <p>Get the editable source and ready-to-host website together in one file.</p>
+        Download project ZIP
+      </a>
+      <a href="./exports/Nexo-source.zip" download>
+        <strong>Editable project</strong>
+        <p>React, TypeScript, 3D robot, animations, assets and setup guide. Start with README.md.</p>
+        Download source ZIP
+      </a>
+      <a href="./exports/Nexo-site.zip" download>
+        <strong>Ready-to-host website</strong>
+        <p>Extract the ZIP and upload its contents to the root of your static host.</p>
+        Download website ZIP
+      </a>
+    </main>
+  </body>
+</html>

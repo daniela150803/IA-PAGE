@@ -1,0 +1,10 @@
+{
+  "description": "Explore an immersive 3D web experience with interactive visuals designed to make browsing engaging and intuitive.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
